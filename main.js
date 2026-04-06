@@ -5,7 +5,7 @@ jQuery(function($) {
 
   // step 1: assign data-category based on ALL linked category tags
   $posts.each(function() {
-    const categories = $(this).find('.post-meta a[rel="tag"]').map(function() {
+    const categories = $(this).find('.post-meta a[rel="tag"]').map(() => {
       return $(this).text().trim().toLowerCase();
     }).get();
 
@@ -16,7 +16,7 @@ jQuery(function($) {
 
   // step 2: the filtering logic
   function filterPosts() {
-    const selected = $filters.filter(':checked').map(function() {
+    const selected = $filters.filter(':checked').map(() => {
       return this.value.toLowerCase();
     }).get();
 
