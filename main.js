@@ -3,7 +3,7 @@ jQuery(function($) {
   const $posts = $('.et_pb_post'); // divi blog post wrapper
   const $filters = $('.post-filters input[type="checkbox"]');
 
-  // step 1: assign data-category based on ALL linked category tags
+  // assign data-category based on ALL linked category tags
   $posts.each(function() {
     const categories = $(this).find('.post-meta a[rel="tag"]').map(() => {
       return $(this).text().trim().toLowerCase();
@@ -14,7 +14,7 @@ jQuery(function($) {
     }
   });
 
-  // step 2: the filtering logic
+  //  the filtering logic
   function filterPosts() {
     const selected = $filters.filter(':checked').map(() => {
       return this.value.toLowerCase();
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.appendChild(track);
     track.appendChild(ul);
 
-    // Duplicate the list once for seamless loop
+    // Duplicate the list once for seamless loop, if needed
 //     const clone = ul.cloneNode(true);
 //     clone.setAttribute('aria-hidden', 'true');
 //     track.appendChild(clone);
